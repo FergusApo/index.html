@@ -193,11 +193,10 @@ h1{
   onclick="toggleMusic()">♫ Music: Off</button>
 </div>
 
-<!-- Optional real song (uncomment + add pangako.mp3 if you own it legally)
+<!-- Real song: place pangako.mp3 in the same folder as this HTML file -->
 <audio id="bgMusic" loop>
   <source src="pangako.mp3" type="audio/mpeg">
 </audio>
--->
 
 <!-- INTRO -->
 <section class="page active" id="intro">
@@ -258,10 +257,10 @@ h1{
     <div class="glass">
       <div class="letter-heading">Dear Jasmin,</div>
       <div class="letter">
-        <p>Merry Christmas. Jasmin I know this is too much but I hope this letter will give you clarification on what I'm feeling.</p>
-        <p>You deserve all the love, the care and princess treatment I wish you can feel after this christmas break.</p>
-        <p>I know I made a mistake from the past but I hope you know I'm trying my best to show you na those mistakes are not permanent and this time it will never going to happen again</p>
-        <p>Wherever you are tonight, I hope you feel warm, safe, and deeply loved by me HWHAHAHA char but I hope your doing well and we will watch secret wars together next time.</p>
+        <p>Merry Christmas. I hope this little page made you smile the moment you opened it.</p>
+        <p>You deserve all the love and care Jasmin. I know I made some mistakes from the past that hurt you but I hope you know that those mistakes are not permant and those mistake will never going to happen again/</p>
+        <p>May this Christmas you joy, hope and love from everyone aroundd you especially me HWHAHAHAH CHAR. But I hope you know na I'm still waiting for the right time for us and when you are ready.</p>
+        <p>Wherever you are tonight, I hope you feel warm, safe, and deeply loved.</p>
         <p class="letter-end">Merry Christmas, Jasmin ♡</p>
       </div>
     </div>
@@ -428,86 +427,28 @@ function changeQuote(dir){
 }
 renderQuote();
 
-/* MUSIC - Soft Christmas melody (synthesized)
-   To use real "Pangako" instead:
-   1. Uncomment the <audio> tag above
-   2. Replace the toggleMusic function with the commented version at the bottom
-*/
-let audioCtx=null;
-let musicPlaying=false;
-let musicTimer=null;
-const musicBtn=document.getElementById('musicBtn');
-
-function note(freq,start,duration,volume=.12,type='sine'){
-  const osc=audioCtx.createOscillator();
-  const gain=audioCtx.createGain();
-  osc.type=type;
-  osc.frequency.value=freq;
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(volume,start+.025);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(start);
-  osc.stop(start+duration+.05);
-}
-
-function playChristmas(){
-  if(!audioCtx)return;
-  const now=audioCtx.currentTime;
-  // Soft Christmas-ish melody (Jingle Bells-inspired, gentle)
-  const melody=[
-    [392,.4],[392,.4],[392,.8],
-    [392,.4],[392,.4],[392,.8],
-    [392,.4],[494,.4],[330,.4],[370,.4],[392,1.2],
-    [440,.4],[440,.4],[440,.4],[440,.4],
-    [440,.4],[392,.4],[392,.4],[392,.3],[392,.3],
-    [494,.4],[494,.4],[440,.4],[370,.4],[330,1.2]
-  ];
-  let t=now+.15;
-  melody.forEach(([f,d],i)=>{
-    note(f,t,d*.85,.09,'sine');
-    note(f/2,t,d*.8,.03,'triangle');
-    t+=d*.82;
-  });
-}
+/* MUSIC - plays pangako.mp3 */
+let musicPlaying = false;
+const musicBtn = document.getElementById('musicBtn');
+const audio = document.getElementById('bgMusic');
 
 function toggleMusic(){
   if(!musicPlaying){
-    if(!audioCtx){
-      audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-    }
-    audioCtx.resume();
-    playChristmas();
-    musicTimer=setInterval(playChristmas,12000);
-    musicPlaying=true;
-    musicBtn.textContent='♫ Music: On';
-    musicBtn.classList.add('on');
-  }else{
-    clearInterval(musicTimer);
-    if(audioCtx)audioCtx.suspend();
-    musicPlaying=false;
-    musicBtn.textContent='♫ Music: Off';
-    musicBtn.classList.remove('on');
-  }
-}
-
-/* ===== OPTIONAL: Real song version =====
-function toggleMusic(){
-  const audio = document.getElementById('bgMusic');
-  if(!musicPlaying){
-    audio.play();
-    musicPlaying=true;
-    musicBtn.textContent='♫ Music: On';
-    musicBtn.classList.add('on');
-  }else{
+    audio.play().then(() => {
+      musicPlaying = true;
+      musicBtn.textContent = '♫ Music: On';
+      musicBtn.classList.add('on');
+    }).catch(err => {
+      console.log('Playback failed (user interaction needed or file missing):', err);
+      alert('Could not play the song.\n\nMake sure "pangako.mp3" is in the same folder as this HTML file.');
+    });
+  } else {
     audio.pause();
-    musicPlaying=false;
-    musicBtn.textContent='♫ Music: Off';
+    musicPlaying = false;
+    musicBtn.textContent = '♫ Music: Off';
     musicBtn.classList.remove('on');
   }
 }
-*/
 </script>
 </body>
 </html>
