@@ -258,10 +258,10 @@ h1{
     <div class="glass">
       <div class="letter-heading">Dear Jasmin,</div>
       <div class="letter">
-        <p>Merry Christmas. I hope this little page made you smile the moment you opened it.</p>
-        <p>You deserve a season filled with peace, soft moments, and people who truly see how special you are. Thank you for being you — kind, bright, and impossible to forget.</p>
-        <p>May this Christmas bring you rest when you need it, laughter when you least expect it, and more reasons to believe that beautiful things are still ahead.</p>
-        <p>Wherever you are tonight, I hope you feel warm, safe, and deeply loved.</p>
+        <p>Merry Christmas. Jasmin I know this is too much but I hope this letter will give you clarification on what I'm feeling.</p>
+        <p>You deserve all the love, the care and princess treatment I wish you can feel after this christmas break.</p>
+        <p>I know I made a mistake from the past but I hope you know I'm trying my best to show you na those mistakes are not permanent and this time it will never going to happen again</p>
+        <p>Wherever you are tonight, I hope you feel warm, safe, and deeply loved by me HWHAHAHA char but I hope your doing well and we will watch secret wars together next time.</p>
         <p class="letter-end">Merry Christmas, Jasmin ♡</p>
       </div>
     </div>
