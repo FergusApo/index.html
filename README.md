@@ -11,7 +11,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --pink:#ff9bd2;
   --gold:#f0c96a;
   --red:#ff6b6b;
   --green:#7ecf9a;
@@ -187,16 +186,9 @@ h1{
 <div class="noise"></div>
 
 <div class="topbar">
-  <button class="small-btn" id="backBtn"
-  onclick="goBack()" style="visibility:hidden">← Back</button>
-  <button class="small-btn music" id="musicBtn"
-  onclick="toggleMusic()">♫ Music: Off</button>
+  <button class="small-btn" id="backBtn" onclick="goBack()" style="visibility:hidden">← Back</button>
+  <button class="small-btn music" id="musicBtn" onclick="toggleMusic()">♫ Music: Off</button>
 </div>
-
-<!-- Real song: place pangako.mp3 in the same folder as this HTML file -->
-<audio id="bgMusic" loop>
-  <source src="pangako.mp3" type="audio/mpeg">
-</audio>
 
 <!-- INTRO -->
 <section class="page active" id="intro">
@@ -245,8 +237,7 @@ h1{
         You make ordinary days feel special. This Christmas, may you feel how much light you already carry.
       </p>
     </div>
-    <button class="primary" style="margin-top:25px"
-    onclick="nextPage('letter',this)">READ YOUR LETTER ♡</button>
+    <button class="primary" style="margin-top:25px" onclick="nextPage('letter',this)">READ YOUR LETTER ♡</button>
   </div>
 </section>
 
@@ -258,14 +249,13 @@ h1{
       <div class="letter-heading">Dear Jasmin,</div>
       <div class="letter">
         <p>Merry Christmas. I hope this little page made you smile the moment you opened it.</p>
-        <p>You deserve all the love and care Jasmin. I know I made some mistakes from the past that hurt you but I hope you know that those mistakes are not permant and those mistake will never going to happen again/</p>
-        <p>May this Christmas you joy, hope and love from everyone aroundd you especially me HWHAHAHAH CHAR. But I hope you know na I'm still waiting for the right time for us and when you are ready.</p>
-        <p>Wherever you are tonight, I hope you feel warm, safe, and deeply loved.</p>
+        <p>You deserve all the love and care that you truly deserve. I know I made some mistakes from the past and I hope you know na those mistakes are at the past and it will never going to happen ever again.</p>
+        <p>May this Christmas bring you rest when you need it, laughter when you least expect it, and more reasons to believe that beautiful things are still ahead.</p>
+        <p>Wherever you are tonight, I hope you feel warm, safe, and deeply loved ny mee HWHHAHAHAHA Char. But I hope your doing good and fine this christmas</p>
         <p class="letter-end">Merry Christmas, Jasmin ♡</p>
       </div>
     </div>
-    <button class="primary" style="margin-top:25px"
-    onclick="nextPage('quotes',this)">ONE LAST THING ♡</button>
+    <button class="primary" style="margin-top:25px" onclick="nextPage('quotes',this)">ONE LAST THING ♡</button>
   </div>
 </section>
 
@@ -299,151 +289,187 @@ h1{
     </p>
     <h1 style="font-size:clamp(25px,5vw,38px)">Merry Christmas! ♡</h1>
     <p class="footer-note">MADE WITH LOVE ♡</p>
-    <button class="primary" style="margin-top:30px"
-    onclick="replay(this)">EXPERIENCE IT AGAIN ↻</button>
+    <button class="primary" style="margin-top:30px" onclick="replay(this)">EXPERIENCE IT AGAIN ↻</button>
   </div>
 </section>
 
 <script>
 /* STARRY SKY */
-const canvas=document.getElementById('stars');
-const ctx=canvas.getContext('2d');
-let stars=[];
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
 
-function resize(){
-  canvas.width=innerWidth*devicePixelRatio;
-  canvas.height=innerHeight*devicePixelRatio;
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-  stars=Array.from({length:150},()=>({
-    x:Math.random()*innerWidth,
-    y:Math.random()*innerHeight,
-    r:Math.random()*1.5+.3,
-    a:Math.random(),
-    speed:Math.random()*.012+.003
+function resize() {
+  canvas.width = innerWidth * devicePixelRatio;
+  canvas.height = innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  stars = Array.from({length: 150}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.5 + 0.3,
+    a: Math.random(),
+    speed: Math.random() * 0.012 + 0.003
   }));
 }
-function drawStars(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  stars.forEach(s=>{
-    s.a+=s.speed;
-    let alpha=.3+Math.abs(Math.sin(s.a))*.7;
+function drawStars() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  stars.forEach(s => {
+    s.a += s.speed;
+    let alpha = 0.3 + Math.abs(Math.sin(s.a)) * 0.7;
     ctx.beginPath();
-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(255,240,220,${alpha})`;
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,240,220,${alpha})`;
     ctx.fill();
   });
   requestAnimationFrame(drawStars);
 }
-addEventListener('resize',resize);
+addEventListener('resize', resize);
 resize();
 drawStars();
 
 /* PAGE NAVIGATION */
-let historyPages=['intro'];
+let historyPages = ['intro'];
 
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  document.getElementById('backBtn').style.visibility=
-    historyPages.length>1?'visible':'hidden';
-  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('backBtn').style.visibility =
+    historyPages.length > 1 ? 'visible' : 'hidden';
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
-function nextPage(id,button){
+function nextPage(id, button) {
   aura(button);
   historyPages.push(id);
-  setTimeout(()=>showPage(id),180);
+  setTimeout(() => showPage(id), 180);
 }
-function goBack(){
-  if(historyPages.length>1){
+function goBack() {
+  if (historyPages.length > 1) {
     historyPages.pop();
-    showPage(historyPages[historyPages.length-1]);
+    showPage(historyPages[historyPages.length - 1]);
   }
 }
-function replay(button){
+function replay(button) {
   aura(button);
-  historyPages=['intro'];
+  historyPages = ['intro'];
   document.getElementById('memoryText').classList.remove('show');
-  document.querySelector('.capsule').textContent='🎁';
-  quoteIndex=0;
+  document.querySelector('.capsule').textContent = '🎁';
+  quoteIndex = 0;
   renderQuote();
-  setTimeout(()=>showPage('intro'),180);
+  setTimeout(() => showPage('intro'), 180);
 }
 
-/* AURA EFFECT */
-function aura(button){
+/* AURA + CONFETTI */
+function aura(button) {
   button.classList.remove('aura');
   void button.offsetWidth;
   button.classList.add('aura');
-  setTimeout(()=>button.classList.remove('aura'),900);
+  setTimeout(() => button.classList.remove('aura'), 900);
   burst(button);
 }
-function burst(el){
-  const r=el.getBoundingClientRect();
-  for(let i=0;i<18;i++){
-    const p=document.createElement('div');
-    p.className='confetti';
-    p.textContent=['✦','♡','🎄','·'][Math.floor(Math.random()*4)];
-    p.style.left=(r.left+r.width/2)+'px';
-    p.style.top=(r.top+r.height/2)+'px';
-    p.style.color=['#f0c96a','#ff6b6b','#7ecf9a','#ffffff'][i%4];
-    p.style.fontSize=(12+Math.random()*16)+'px';
-    p.style.setProperty('--x',(Math.random()*260-130)+'px');
-    p.style.setProperty('--y',(Math.random()*-220-30)+'px');
+function burst(el) {
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti';
+    p.textContent = ['✦', '♡', '🎄', '·'][Math.floor(Math.random() * 4)];
+    p.style.left = (r.left + r.width / 2) + 'px';
+    p.style.top = (r.top + r.height / 2) + 'px';
+    p.style.color = ['#f0c96a', '#ff6b6b', '#7ecf9a', '#ffffff'][i % 4];
+    p.style.fontSize = (12 + Math.random() * 16) + 'px';
+    p.style.setProperty('--x', (Math.random() * 260 - 130) + 'px');
+    p.style.setProperty('--y', (Math.random() * -220 - 30) + 'px');
     document.body.appendChild(p);
-    setTimeout(()=>p.remove(),1300);
+    setTimeout(() => p.remove(), 1300);
   }
 }
 
 /* MEMORY CAPSULE */
-function openCapsule(el){
-  el.textContent='✨';
-  el.style.transform='scale(1.15) rotate(8deg)';
+function openCapsule(el) {
+  el.textContent = '✨';
+  el.style.transform = 'scale(1.15) rotate(8deg)';
   document.getElementById('memoryText').classList.add('show');
   burst(el);
 }
 
-/* ROTATING QUOTES */
-const quotes=[
-  ["You deserve all the warmth and joy this Christmas can bring.","A LITTLE REMINDER"],
-  ["May your heart feel as light as falling snow.","PEACE TO YOU"],
-  ["The best gifts are the people who make ordinary days brighter.","YOU ARE A GIFT"],
-  ["Rest, smile, and let this season hold you gently.","BE KIND TO YOURSELF"],
-  ["There is still so much beauty waiting for you.","LOOK FORWARD"],
-  ["You make the world softer just by being in it.","THANK YOU FOR BEING YOU"],
-  ["May every light this Christmas remind you how special you are.","SHINE ON"],
-  ["Merry Christmas, Jasmin. You are deeply loved.","WITH LOVE"]
+/* QUOTES */
+const quotes = [
+  ["You deserve all the warmth and joy this Christmas can bring.", "A LITTLE REMINDER"],
+  ["May your heart feel as light as falling snow.", "PEACE TO YOU"],
+  ["The best gifts are the people who make ordinary days brighter.", "YOU ARE A GIFT"],
+  ["Rest, smile, and let this season hold you gently.", "BE KIND TO YOURSELF"],
+  ["There is still so much beauty waiting for you.", "LOOK FORWARD"],
+  ["You make the world softer just by being in it.", "THANK YOU FOR BEING YOU"],
+  ["May every light this Christmas remind you how special you are.", "SHINE ON"],
+  ["Merry Christmas, Jasmin. You are deeply loved.", "WITH LOVE"]
 ];
-let quoteIndex=0;
+let quoteIndex = 0;
 
-function renderQuote(){
-  document.getElementById('quoteText').textContent=
-    '“'+quotes[quoteIndex][0]+'”';
-  document.getElementById('quoteAuthor').textContent=
-    quotes[quoteIndex][1];
+function renderQuote() {
+  document.getElementById('quoteText').textContent = '“' + quotes[quoteIndex][0] + '”';
+  document.getElementById('quoteAuthor').textContent = quotes[quoteIndex][1];
 }
-function changeQuote(dir){
-  quoteIndex=(quoteIndex+dir+quotes.length)%quotes.length;
+function changeQuote(dir) {
+  quoteIndex = (quoteIndex + dir + quotes.length) % quotes.length;
   renderQuote();
 }
 renderQuote();
 
-/* MUSIC - plays pangako.mp3 */
+/* ========== SOFT CHRISTMAS MELODY ========== */
+let audioCtx = null;
 let musicPlaying = false;
+let musicTimer = null;
 const musicBtn = document.getElementById('musicBtn');
-const audio = document.getElementById('bgMusic');
 
-function toggleMusic(){
-  if(!musicPlaying){
-    audio.play().then(() => {
-      musicPlaying = true;
-      musicBtn.textContent = '♫ Music: On';
-      musicBtn.classList.add('on');
-    }).catch(err => {
-      console.log('Playback failed (user interaction needed or file missing):', err);
-      alert('Could not play the song.\n\nMake sure "pangako.mp3" is in the same folder as this HTML file.');
-    });
+function note(freq, start, duration, volume = 0.1, type = 'sine') {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(start);
+  osc.stop(start + duration + 0.05);
+}
+
+function playChristmasMelody() {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+
+  // Soft Christmas melody (Jingle Bells style)
+  const melody = [
+    [392, 0.35], [392, 0.35], [392, 0.7],
+    [392, 0.35], [392, 0.35], [392, 0.7],
+    [392, 0.35], [494, 0.35], [330, 0.35], [370, 0.35], [392, 1.1],
+    [440, 0.35], [440, 0.35], [440, 0.35], [440, 0.35],
+    [440, 0.35], [392, 0.35], [392, 0.35], [392, 0.25], [392, 0.25],
+    [494, 0.35], [494, 0.35], [440, 0.35], [370, 0.35], [330, 1.2]
+  ];
+
+  let t = now + 0.1;
+  melody.forEach(([freq, dur]) => {
+    note(freq, t, dur * 0.85, 0.09, 'sine');
+    note(freq / 2, t, dur * 0.8, 0.03, 'triangle');
+    t += dur * 0.82;
+  });
+}
+
+function toggleMusic() {
+  if (!musicPlaying) {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    audioCtx.resume();
+    playChristmasMelody();
+    musicTimer = setInterval(playChristmasMelody, 11000);
+    musicPlaying = true;
+    musicBtn.textContent = '♫ Music: On';
+    musicBtn.classList.add('on');
   } else {
-    audio.pause();
+    clearInterval(musicTimer);
+    if (audioCtx) audioCtx.suspend();
     musicPlaying = false;
     musicBtn.textContent = '♫ Music: Off';
     musicBtn.classList.remove('on');
